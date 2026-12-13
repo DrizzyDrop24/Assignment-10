@@ -1,1 +1,29 @@
+Gemini
 
+1. How can Jarnik's algorithm be re-configured to find the maximum-spanning-tree instead of the minimum-spanning-tree?
+Select the highest-weight edge crossing the cut between visited and unvisited vertices at each step instead of the lowest-weight edge. In practice, negate edge weights (store -weight) when pushing into a min-priority queue, or configure a max-priority queue so the largest edge weight is popped first.
+
+2. How is a minimum-spanning-tree different from a solution to The Traveling Salesman problem?
+A Minimum Spanning Tree (MST) is a subset of edges connecting all vertices with minimum total weight and no cycles; vertices can have degree greater than 2 (branching is allowed) and the result is a tree rather than a closed tour. A Traveling Salesman Problem (TSP) solution is a Hamiltonian cycle (tour) that visits every vertex once and returns to the starting vertex with minimum total weight; every vertex on a cycle has degree 2, and a cycle is not a tree.
+
+3. Rewrite 5 vertices from the weighted graph cityGraph2 from tests.py in adjacency matrix form.
+Note: `tests.py` and `cityGraph2` are not included in this conversation, so exact city names and weights from your file cannot be verified here. Below is a 5-vertex adjacency matrix layout (using 0 on the diagonal and INF or 0 where no direct edge exists) that you can populate with `cityGraph2`'s values:
+
+      V1   V2   V3   V4   V5
+V1 [   0,   -,   -,   -,   - ]
+V2 [   -,   0,   -,   -,   - ]
+V3 [   -,   -,   0,   -,   - ]
+V4 [   -,   -,   -,   0,   - ]
+V5 [   -,   -,   -,   -,   0 ]
+
+4. What is the Big-O time complexity of Jarnik's algorithm when a priority queue (binary heap) is used? What about when it is not used? Why is there a difference?
+- With a binary heap priority queue: O(E log V) time (where V is the number of vertices and E is the number of edges), because up to E edge pushes/pops can occur and each heap operation takes O(log V) (or O(log E), which is O(log V) since E <= V^2).
+- Without a priority queue (scanning an unsorted array/list of vertices or edges for the minimum weight at each step): O(V^2) time.
+- Why they differ: A binary heap speeds up finding the minimum-weight candidate edge to O(log V) per step at the cost of logarithmic overhead per update/pop, whereas linear scanning takes O(V) per vertex across V vertices (O(V^2) total), which is faster only on very dense graphs where E approaches V^2 and log V is non-trivial.
+
+5. Why is Jarnik's algorithm a greedy algorithm?
+At every iteration, it makes a locally optimal choice by picking the lightest edge connecting the current tree (visited vertices) to an unvisited vertex without reconsidering or undoing earlier choices. Because of the cut property of weighted graphs, these local minimum-weight choices always lead to a globally optimal minimum spanning tree.
+
+6. Jarnik's algorithm is commonly known as Prim's algorithm, even though Jarnik discovered it and published it decades before Prim rediscovered it. Research another algorithm that has a different common name from its original discoverer. What is the purpose of the algorithm and why did its original creator not get credit?
+Example: The Floyd-Warshall algorithm finds shortest paths between all pairs of vertices in a weighted graph. Bernard Roy published essentially the same algorithm in 1959 before Robert Floyd and Stephen Warshall published their papers in 1962, but Roy's publication went largely unnoticed.
+Source: https://cp-algorithms.com/graph/all-pair-shortest-path-floyd-warshall.html
