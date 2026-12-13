@@ -5,22 +5,23 @@
 from queue import PriorityQueue
 from dataclasses import dataclass
 
+
 @dataclass(order=True, frozen=True)
 class WeightedEdge:
     weight: float | int
     from_: str
-    to: str 
+    to: str
 
 
 class WeightedGraph:
 
     def __init__(self):
         self._adjacency_list = {}
-        
+
     def add_vertex(self, vertex):
         if vertex not in self._adjacency_list:
             self._adjacency_list[vertex] = set()
-            
+
     def add_edge(self, from_, to, weight, bidirectional=True):
         if from_ not in self._adjacency_list:
             self._adjacency_list[from_] = set()
@@ -32,15 +33,15 @@ class WeightedGraph:
         else:
             if to not in self._adjacency_list:
                 self.add_vertex(to)
-                
+
     def neighbors(self, vertex):
         assert vertex in self._adjacency_list, "Vertex not in graph"
         return {edge.to for edge in self._adjacency_list[vertex]}
-    
+
     def edges_from(self, vertex):
         assert vertex in self._adjacency_list, "Vertex not in graph"
         return self._adjacency_list[vertex]
-    
+
     def edge_exists(self, from_, to):
         if from_ not in self._adjacency_list:
             return False
@@ -50,12 +51,29 @@ class WeightedGraph:
     # the entire graph to form a minimum-spanning-tree (MST)
     # Returns a list of weighted edges composing the MST
     def jarnik(self, start):
-        result = [] # final weighted edges in MST
-        # YOUR CODE HERE
-        
+        assert start in self._adjacency_list, "Start vertex not in graph"
+
+        result = []  # final weighted edges in MST
+        visited = {start}
+        pq = PriorityQueue()
+
+        for edge in self._adjacency_list[start]:
+            pq.put(edge)
+
+        while not pq.empty():
+            edge = pq.get()
+            if edge.to in visited:
+                continue
+
+            visited.add(edge.to)
+            result.append(edge)
+
+            for next_edge in self._adjacency_list[edge.to]:
+                if next_edge.to not in visited:
+                    pq.put(next_edge)
+
         return result
-    
-    
+
     def __str__(self):
         return '\n'.join(f"{vertex}: {[f'{edge.to}({edge.weight})' for edge in edges]}"
                          for vertex, edges in self._adjacency_list.items())

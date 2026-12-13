@@ -4,13 +4,16 @@
 import unittest
 from weighted_graph import WeightedGraph
 
+
 def print_edges(wes):
     for we in wes:
         print(f"({we.from_} -{we.weight}> {we.to}), ", end="")
     print()
-    
+
+
 def total_weight(wes):
     return sum(we.weight for we in wes)
+
 
 # DO NOT MODIFY THIS TEST CASE
 class TestMSTCityGraph1(unittest.TestCase):
@@ -39,15 +42,15 @@ class TestMSTCityGraph1(unittest.TestCase):
         cityGraph1.add_edge("Atlanta", "Miami", 661)
         cityGraph1.add_edge("Houston", "Miami", 1187)
         cityGraph1.add_edge("Houston", "Dallas", 239)
-        
+
         print("------cityGraph1------")
         print(cityGraph1)
-        
+
         result = cityGraph1.jarnik("New York")
-        
+
         print("------cityGraph1 mst------")
         print_edges(result)
-        
+
         # Are there the right number of edges in the result?
         self.assertEqual(len(result), len(cityGraph1._adjacency_list) - 1)
         # Is it the right total weight?
@@ -55,7 +58,8 @@ class TestMSTCityGraph1(unittest.TestCase):
         # Make sure these are all valid edges
         for we in result:
             self.assertTrue(cityGraph1.edge_exists(we.from_, we.to))
-            
+
+
 # DO NOT MODIFY THIS TEST CASE
 class TestMSTCityGraph2(unittest.TestCase):
     def test_mst_city_graph_2(self):
@@ -86,15 +90,15 @@ class TestMSTCityGraph2(unittest.TestCase):
         cityGraph2.add_edge("Boston", "New York", 190)
         cityGraph2.add_edge("New York", "Philadelphia", 81)
         cityGraph2.add_edge("Philadelphia", "Washington", 123)
-        
+
         print("------cityGraph2------")
         print(cityGraph2)
-        
+
         result = cityGraph2.jarnik("New York")
-        
+
         print("------cityGraph2 mst------")
         print_edges(result)
-        
+
         # Are there the right number of edges in the result?
         self.assertEqual(len(result), len(cityGraph2._adjacency_list) - 1)
         # Is it the right total weight?
@@ -103,7 +107,6 @@ class TestMSTCityGraph2(unittest.TestCase):
         for we in result:
             self.assertTrue(cityGraph2.edge_exists(we.from_, we.to))
 
-            
+
 if __name__ == "__main__":
     unittest.main()
-    
